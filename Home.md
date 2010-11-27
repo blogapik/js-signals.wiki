@@ -13,7 +13,7 @@ This implementation is heavily inspired by [Robert Penner's AS3-Signals](https:/
    - disable/enable event dispatching per event type. 
    - remove all event listeners attached to specific event type.
    - option to automatically remove listener after first execution.
- - **Option to bind an execution context** to the event handler **avoiding scope issues** that are really common in JavaScript.
+   - **option to bind an execution context** to the event handler, **avoiding scope issues** that are really common in JavaScript.
  - Favor composition over inheritance.
  - Easy do identify which *event types* the object dispatch.
 
