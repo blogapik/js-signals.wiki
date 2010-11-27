@@ -25,7 +25,7 @@ The main focus for now is custom events, there are no plans to add *native DOM e
  - Easy to identify which *event types* the object dispatch.
 
 
-## Wiki Table of Contents ##
+## Links ##
 
  * [[Examples]]
  * [[Comparison between different Observer Pattern implementations]]
