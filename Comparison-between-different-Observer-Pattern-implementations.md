@@ -1,11 +1,11 @@
 The comparisson below is just about the basic features of subscribing to an event type, dispatching and removing an event listener. It isn't based on available features but on differences between each concept and pros and cons of using each one. 
 
-All the implementations accomplish exactly the same objective and are based on the same design pattern ([Observer](http://en.wikipedia.org/wiki/Observer_pattern)), they share many similarities but they all accomplish tasks on a slightly different way, this page is intended to help you choose which one fits better your workflow and the kind of problems you are trying to solve.
+All the implementations accomplish exactly the same objective and are based on the same design pattern ([Observer](http://en.wikipedia.org/wiki/Observer_pattern)), they all have many things in common but accomplish tasks on a slightly different way, this page is intended to help you choose which one fits better your workflow and the kind of problems you are trying to solve.
 
 
-## Event Target / Event Dispatcher ##
+## Event Emitter/Target/Dispatcher ##
 
- - Each Object that dispatches custom events needs to inherit from an EventTarget/EventDispatcher object or implement the proper interface.
+ - Each Object that dispatches custom events needs to inherit from an EventEmitter/EventTarget/EventDispatcher object or implement the proper interface.
  - Use strings to identify the event type.
  - DOM2/DOM3 Events are based on this paradigm.
 
