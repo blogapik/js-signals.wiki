@@ -44,7 +44,7 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
 
 ```js
   myObject.started.add(function(){
-    myObject.started.stopPropagation(); //prevent next listeners on the queue from being executed
+    myObject.started.halt(); //prevent next listeners on the queue from being executed
   });
   myObject.started.add(function(){
     alert('second listener'); //won't be called since first listener stops propagation
