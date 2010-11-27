@@ -1,4 +1,3 @@
-
 Few examples on how to use Signals for custom event dispatching, [check the documentation](http://millermedeiros.github.com/js-signals/docs/) for a a full reference of available methods and properties.
 
 
@@ -168,7 +167,18 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   var binding = myObject.started.add(function(){
     alert('foo bar');
   });
-  var handler = binding.listener; //reference to the anonimous function
+  var handler = binding.listener; //reference to the anonymous function
+```
+
+### Remove / Detach anonymous listener ###
+
+```js
+  var binding = myObject.started.add(function(){
+    alert('foo bar');
+  });
+  myObject.started.dispatch(); //will alert "foo bar"
+  binding.detach();
+  myObject.started.dispatch(); //nothing happens
 ```
 
 ### Check if binding will execute only once ###
@@ -198,5 +208,13 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   binding.listenerScope = obj;
   myObject.started.dispatch(); //will alert "it's over 9000!"
 ```
+
+
+## More ##
+
+For more examples check the unit tests located inside the [**dev/tests** folder](https://github.com/millermedeiros/js-signals/tree/master/dev/tests/).
+
+[Check the documentation](http://millermedeiros.github.com/js-signals/docs/) for a a full reference of available methods and properties.
+
 
 [[Back to Home|Home|]]
