@@ -85,10 +85,10 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   };
   
   function handler1(){
-    alert(foo);
+    alert(this.foo);
   }
   function handler2(){
-    alert(foo);
+    alert(this.foo);
   }
   //note that you cannot add the same handler twice to the same signal without removing it first
   myObject.started.add(handler1); //default execution context
