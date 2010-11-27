@@ -76,6 +76,33 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   myObject.started.dispatch(); //will alert 2
 ```
 
+### Multiple Dispatchs + addOnce() ###
+
+```js
+  var i = 0;
+  myObject.started.addOnce(function(){
+    i += 1;
+    alert(i);
+  });
+  myObject.started.dispatch(); //will alert 1
+  myObject.started.dispatch(); //nothing happens
+```
+
+### Enable/Disable Signal ###
+
+```js
+  var i = 0;
+  myObject.started.add(function(){
+    i += 1;
+    alert(i);
+  });
+  myObject.started.dispatch(); //will alert 1
+  myObject.started.disable();
+  myObject.started.dispatch(); //nothing happens
+  myObject.started.enable();
+  myObject.started.dispatch(); //will alert 2
+```
+
 ### Set execution context of the listener handler ###
 
 ```js
