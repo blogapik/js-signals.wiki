@@ -20,13 +20,10 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   function onStarted(param1, param2){
     alert(param1 + param2);
   }
-  
   //add listener
   myObject.started.add(onStarted);
-  
   //dispatch signal passing custom parameters
   myObject.started.dispatch('foo', 'bar');
-  
   //remove a single listener
   myObject.started.remove(onStarted);
 ```
@@ -37,15 +34,12 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   function onStopped(){
     alert('stopped');
   }
-  
   function onStopped2(){
     alert('stopped listener 2');
   }
-  
   //add listeners
   myObject.stopped.add(onStopped);
   myObject.stopped.add(onStopped2);
-  
   //dispatch signal
   myObject.stopped.dispatch();
   
