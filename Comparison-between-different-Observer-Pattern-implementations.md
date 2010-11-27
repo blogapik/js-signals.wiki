@@ -1,12 +1,12 @@
 The comparisson below is just about the basic features of subscribing to an event type, dispatching and removing an event listener. It isn't based on available features but on differences between each concept and pros and cons of using each one. 
 
-### Event Target / Event Dispatcher ###
+## Event Target / Event Dispatcher ##
 
  - Each Object that dispatches custom events needs to inherit from an EventTarget/EventDispatcher object or implement the proper interface.
  - Use strings to identify the event type.
  - DOM2/DOM3 Events are based on this paradigm.
 
-#### Code sample ####
+### Code sample ###
 
 ```javascript
   myObject.addEventListener('myCustomEventTypeString', handler);
@@ -14,24 +14,29 @@ The comparisson below is just about the basic features of subscribing to an even
   myObject.removeEventListener('myCustomEventTypeString', handler);
 ```
 
-#### Pros ####
+### Pros ###
 
  - Total control of the *target object* and make sure you are listening only to the events dispatched by the specific target.
  - Can dispatch arbitrary event types without modifying the target object.
+ - Use same methods for every kind of target/object/event.
+ - Easy to understand what the code does.
+ - Popular.
 
-#### Cons ####
+### Cons ###
    
  - Favors inheritance over composition.
  - Uses strings to identify event types, prone to typo errors and autocomplete doens't work properly.
- - Event handlers usually only accept a single parameter (Event Object).
+ - Event handlers usually accept only a single parameter (Event Object).
+   - If you want to pass extra data you have to create a custom event object that implements proper interface or extends a base Event object, a process that is usually bureaucratic and awkward.
 
-### Publish / Subscribe *(pub/sub)* ###
+## Publish / Subscribe *(pub/sub)* ##
 
- - Uses a single object to *broadcast messages* to multiple *subscribers* *(not really a pre-requisite but most implementations uses a static object as the broadcaster)*.
+ - Uses a single object to *broadcast messages* to multiple *subscribers*.
+   - Not really a prerequisite but most implementations uses a static centralized object as the broadcaster.
  - Use strings to identify the event type.
  - There is no relationship between the *message* and the target of the event.
 
-#### Code sample ####
+### Code sample ###
 
 ```js
   globalBroadcaster.subscribe('myCustomEventTypeString', handler);
@@ -39,27 +44,27 @@ The comparisson below is just about the basic features of subscribing to an even
   globalBroadcaster.unsubscribe('myCustomEventTypeString', handler);
 ```
 
-#### Pros ####
+### Pros ###
 
  - Any object can publish/subscribe to any event type.
  - Lightweight.
- - Easy to use.
+ - Easy to use / implement.
  
-#### Cons ####
+### Cons ###
 
  - Any object can publish/subscribe to any event type. *(yeap, it's pro and con at the same time)*
  - Uses strings to identify event types.
    - Error prone.
-   - No code-completion (unless you store the value on a variable).
+   - No code-completion (unless you store the value as a variable/constant).
    - Relies on naming conventions to avoid that the *message* gets intercepted by the wrong subscriber.
 
 
-### Signals ###
+## Signals ##
 
- - Each event type has it's own controller.
+ - Each event type has it's own *controller*.
  - Doesn't rely on strings for event types.
 
-#### Code sample ####
+### Code sample ###
 
 ```js
   myObject.myCustomEventType.add(handler);
@@ -67,7 +72,7 @@ The comparisson below is just about the basic features of subscribing to an even
   myObject.myCustomEventType.remove(handler);
 ```
 
-#### Pros ####
+### Pros ###
 
  - Doesn't rely on strings.
    - Code-completion works properly.
@@ -78,11 +83,16 @@ The comparisson below is just about the basic features of subscribing to an even
  - Easy do identify wich *signals* the object dispatch.
  - Favor composition over inheritance.
  
-#### Cons ####
+### Cons ###
 
  - Can't dispatch arbitrary events. *(which is also a pro in most cases)*
  - Each event-type is an object member. *(which is also a pro in most cases)*
    - Can help to *clutter the namespace* if you have multiple event types.
  - Is different from what most people are used to.
+
+
+## Conclusion ##
+
+As most things in life each solution has it's pros and cons, and it's your task to decide which approach fits better what you are trying to accomplish. I hope this information helped you on your task.
 
 [[Back to Home|Home|]]
