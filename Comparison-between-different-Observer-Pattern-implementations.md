@@ -96,6 +96,6 @@ All the implementations accomplish exactly the same objective and are based on t
 
 ## Conclusion ##
 
-As most things in life each solution has it's pros and cons, and it's your task to decide which approach fits better what you are trying to accomplish. I hope this information helped you on your task.
+As most things in life each solution has it's pros and cons, and it's your task to decide which approach fits better what you are trying to accomplish. I hope this information helps you on your decision.
 
 [[Back to Home|Home|]]
