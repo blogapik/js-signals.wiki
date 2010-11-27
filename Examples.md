@@ -1,7 +1,9 @@
+
 Few examples on how to use Signals for custom event dispatching, [check the documentation](http://millermedeiros.github.com/js-signals/docs/) for a a full reference of available methods and properties.
 
 
-### Setup code (required for all examples) ###
+## Setup code (required for all examples) ##
+
 
 ```js
   //store local reference for brevity
@@ -9,10 +11,14 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   
   //custom object that dispatch signals
   var myObject = {
-    started : new Signal(),
+    started : new Signal(), //past tense is the recommended signal naming convention
     stopped : new Signal()
   };
 ```
+
+
+## Basic ##
+
 
 ### Single Listener ###
 
@@ -38,30 +44,6 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   myObject.stopped.add(onStopped2);
   myObject.stopped.dispatch();
   myObject.stopped.removeAll(); //remove all listeners of the `stopped` signal
-```
-
-### Stop Propagation (method 1) ###
-
-```js
-  myObject.started.add(function(){
-    myObject.started.halt(); //prevent next listeners on the queue from being executed
-  });
-  myObject.started.add(function(){
-    alert('second listener'); //won't be called since first listener stops propagation
-  });
-  myObject.started.dispatch();
-```
-
-### Stop Propagation (method 2) ###
-
-```js
-  myObject.started.add(function(){
-    return false; //if handler returns `false` will also stop propagation
-  });
-  myObject.started.add(function(){
-    alert('second listener'); //won't be called since first listener stops propagation
-  });
-  myObject.started.dispatch();
 ```
 
 ### Multiple Dispatchs ###
@@ -103,6 +85,30 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   myObject.started.dispatch(); //will alert 2
 ```
 
+### Stop/Halt Propagation (method 1) ###
+
+```js
+  myObject.started.add(function(){
+    myObject.started.halt(); //prevent next listeners on the queue from being executed
+  });
+  myObject.started.add(function(){
+    alert('second listener'); //won't be called since first listener stops propagation
+  });
+  myObject.started.dispatch();
+```
+
+### Stop/Halt Propagation (method 2) ###
+
+```js
+  myObject.started.add(function(){
+    return false; //if handler returns `false` will also stop propagation
+  });
+  myObject.started.add(function(){
+    alert('second listener'); //won't be called since first listener stops propagation
+  });
+  myObject.started.dispatch();
+```
+
 ### Set execution context of the listener handler ###
 
 ```js
@@ -121,6 +127,76 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   myObject.started.add(handler1); //default execution context
   myObject.started.add(handler2, obj); //set a different execution context
   myObject.started.dispatch(); //first handler will alert "bar", second will alert "10".
+```
+
+
+## Advanced ##
+
+
+### Enable/Disable a single SignalBinding ###
+
+```js
+  var handler1 = function(){
+    alert('foo bar');
+  };
+  var handler2 = function(){
+    alert('lorem ipsum');
+  };
+  var binding1 = myObject.started.add(handler1); //methods `add()` and `addOnce()` returns a SignalBinding object
+  myObject.started.add(handler2);
+  myObject.started.dispatch(); //will alert "foo bar" than "lorem ipsum"
+  binding1.disable(); //disable a single binding
+  myObject.started.dispatch(); //will alert "lorem ipsum"
+  alert(binding1.isEnabled()); //will alert "false"
+  binding1.enable();
+  myObject.started.dispatch(); //will alert "foo bar" than "lorem ipsum"
+```
+
+### Manually execute a signal handler ###
+
+```js
+  var handler = function(){
+    alert('foo bar');
+  };
+  var binding = myObject.started.add(handler); //methods `add()` and `addOnce()` returns a SignalBinding object
+  binding.execute(); //will alert "foo bar"
+```
+
+### Retrieve a signal handler from binding ###
+
+```js
+  var binding = myObject.started.add(function(){
+    alert('foo bar');
+  });
+  var handler = binding.listener; //reference to the anonimous function
+```
+
+### Check if binding will execute only once ###
+
+```js
+  var binding1 = myObject.started.add(function(){
+    alert('foo bar');
+  });
+  var binding2 = myObject.started.addOnce(function(){
+    alert('foo bar');
+  });
+  alert(binding1.isOnce()); //alert "false"
+  alert(binding2.isOnce()); //alert "true"
+```
+
+### Change listener execution context on-the-fly ###
+
+```js
+  var foo = 'bar';
+  var obj = {
+    foo : "it's over 9000!"
+  };
+  var binding = myObject.started.add(function(){
+    alert(this.foo);
+  });
+  myObject.started.dispatch(); //will alert "bar"
+  binding.listenerScope = obj;
+  myObject.started.dispatch(); //will alert "it's over 9000!"
 ```
 
 [[Back to Home|Home|]]
