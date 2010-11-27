@@ -20,12 +20,9 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   function onStarted(param1, param2){
     alert(param1 + param2);
   }
-  //add listener
-  myObject.started.add(onStarted);
-  //dispatch signal passing custom parameters
-  myObject.started.dispatch('foo', 'bar');
-  //remove a single listener
-  myObject.started.remove(onStarted);
+  myObject.started.add(onStarted); //add listener
+  myObject.started.dispatch('foo', 'bar'); //dispatch signal passing custom parameters
+  myObject.started.remove(onStarted); //remove a single listener
 ```
 
 ### Multiple Listeners ###
@@ -37,24 +34,20 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   function onStopped2(){
     alert('stopped listener 2');
   }
-  //add listeners
   myObject.stopped.add(onStopped);
   myObject.stopped.add(onStopped2);
-  //dispatch signal
   myObject.stopped.dispatch();
-  //remove all listeners of the `stopped` signal
-  myObject.stopped.removeAll();
+  myObject.stopped.removeAll(); //remove all listeners of the `stopped` signal
 ```
 
 ### Stop Propagation (method 1) ###
 
 ```js
   myObject.started.add(function(){
-    myObject.started.stopPropagation();
+    myObject.started.stopPropagation(); //prevent next listeners on the queue from being executed
   });
   myObject.started.add(function(){
-    //won't be called since first listener stops propagation
-    alert('second listener');
+    alert('second listener'); //won't be called since first listener stops propagation
   });
   myObject.started.dispatch();
 ```
@@ -63,11 +56,10 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
 
 ```js
   myObject.started.add(function(){
-    return false; //stop propagation
+    return false; //if handler returns `false` will also stop propagation
   });
   myObject.started.add(function(){
-    //won't be called since first listener stops propagation
-    alert('second listener');
+    alert('second listener'); //won't be called since first listener stops propagation
   });
   myObject.started.dispatch();
 ```
