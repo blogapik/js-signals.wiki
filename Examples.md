@@ -64,4 +64,36 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   myObject.started.dispatch();
 ```
 
+### Multiple Dispatchs ###
+
+```js
+  var i = 0;
+  myObject.started.add(function(){
+    i += 1;
+    alert(i);
+  });
+  myObject.started.dispatch(); //will alert 1
+  myObject.started.dispatch(); //will alert 2
+```
+
+### Set execution context of the listener handler ###
+
+```js
+  var foo = 'bar';
+  var obj = {
+    foo : 10
+  };
+  
+  function handler1(){
+    alert(foo);
+  }
+  function handler2(){
+    alert(foo);
+  }
+  //note that you cannot add the same handler twice to the same signal without removing it first
+  myObject.started.add(handler1); //default execution context
+  myObject.started.add(handler2, obj); //set a different execution context
+  myObject.started.dispatch(); //first handler will alert "bar", second will alert "10".
+```
+
 [[Back to Home|Home|]]
