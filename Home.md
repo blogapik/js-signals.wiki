@@ -20,9 +20,9 @@ The main focus for now is custom events, there are no plans to add *native DOM e
    - disable/enable event dispatching per event type. 
    - remove all event listeners attached to specific event type.
    - option to automatically remove listener after first execution.
-   - **option to bind an execution context** to the event handler, **avoiding scope issues** that are really common in JavaScript.
+   - option to bind an execution context to the event handler, avoiding scope issues.
  - Favor composition over inheritance.
- - Easy do identify which *event types* the object dispatch.
+ - Easy to identify which *event types* the object dispatch.
 
 
 ## Wiki Table of Contents ##
