@@ -4,7 +4,7 @@ The comparisson below is just about the basic features of subscribing to an even
 
  - Each Object that dispatches custom events needs to inherit from an EventTarget/EventDispatcher object or implement the proper interface.
  - Use strings to identify the event type.
- - DOM2/DOM3 Events are based on this principle.
+ - DOM2/DOM3 Events are based on this paradigm.
 
 #### Code sample ####
 
@@ -16,19 +16,20 @@ The comparisson below is just about the basic features of subscribing to an even
 
 #### Pros ####
 
- - You have total control of the *target object* and make sure you are listening only to the events dispatched by the specific target.
+ - Total control of the *target object* and make sure you are listening only to the events dispatched by the specific target.
  - Can dispatch arbitrary event types without modifying the target object.
 
 #### Cons ####
    
  - Favors inheritance over composition.
  - Uses strings to identify event types, prone to typo errors and autocomplete doens't work properly.
+ - Event handlers usually only accept a single parameter (Event Object).
 
+### Publish / Subscribe *(pub/sub)* ###
 
-### Publish / Subscribe ###
-
- - Uses a single object to *broadcast messages* to multiple *subscribers*.
+ - Uses a single object to *broadcast messages* to multiple *subscribers* *(not really a pre-requisite but most implementations uses a static object as the broadcaster)*.
  - Use strings to identify the event type.
+ - There is no relationship between the *message* and the target of the event.
 
 #### Code sample ####
 
@@ -41,13 +42,16 @@ The comparisson below is just about the basic features of subscribing to an even
 #### Pros ####
 
  - Any object can publish/subscribe to any event type.
- - Light-weigth.
+ - Lightweight.
  - Easy to use.
  
 #### Cons ####
 
  - Any object can publish/subscribe to any event type. *(yeap, it's pro and con at the same time)*
- - Uses strings to identify event types (error prone and no auto-complete).
+ - Uses strings to identify event types.
+   - Error prone.
+   - No code-completion (unless you store the value on a variable).
+   - Relies on naming conventions to avoid that the *message* gets intercepted by the wrong subscriber.
 
 
 ### Signals ###
@@ -66,15 +70,19 @@ The comparisson below is just about the basic features of subscribing to an even
 #### Pros ####
 
  - Doesn't rely on strings.
-   - auto-complete works properly.
-   - easy do identify wich *signals* the object dispatch.
-   - less error prone.
- - Granular control over each listener and event type (easily).
+   - Code-completion works properly.
+   - Less error prone.
+   - No need to create constants to store string values.
+ - Granular control over each listener and event type.
+   - Each signal is already a specific target/container.
+ - Easy do identify wich *signals* the object dispatch.
+ - Favor composition over inheritance.
  
 #### Cons ####
 
  - Can't dispatch arbitrary events. *(which is also a pro in most cases)*
  - Each event-type is an object member. *(which is also a pro in most cases)*
-
+   - Can help to *clutter the namespace* if you have multiple event types.
+ - Is different from what most people are used to.
 
 [[Back to Home|Home|]]
