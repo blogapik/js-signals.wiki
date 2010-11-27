@@ -75,3 +75,6 @@ The comparisson below is just about the basic features of subscribing to an even
 
  - Can't dispatch arbitrary events. *(which is also a pro in most cases)*
  - Each event-type is an object member. *(which is also a pro in most cases)*
+
+
+[[Back to Home|Home|]]
