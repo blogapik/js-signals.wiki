@@ -2,7 +2,7 @@ A Signal is similar to a EventTarget/EventDispatcher or a pub/sub system, the ma
 
 Another advantage is that you can pass arbitrary parameters to callbacks and it also have some convenience methods that aren't present on other implementations of the *observer pattern*.
 
-This implementation is heavily inspired by *Robert Penner's AS3-Signals* but it has a different set of features, the main focus is for *custom events* and not replacing *native DOM events*.
+This implementation is heavily inspired by *Robert Penner's AS3-Signals* but it has a different set of features, the main focus is on *custom events* and not replacing *native DOM events*.
 
 ## Table of Contents ##
 
