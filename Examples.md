@@ -63,3 +63,5 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   });
   myObject.started.dispatch();
 ```
+
+[[Back to Home|Home|]]
