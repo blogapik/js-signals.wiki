@@ -1,4 +1,4 @@
-The comparisson below is just about the basic features of subscribing to an event type, dispatching and removing an event listener. It isn't based on available features but on differences between each concept and pros and cons of using each one. 
+The comparison below is just about the basic features of subscribing to an event type, dispatching and removing an event listener. It isn't based on available features but on differences between each concept and pros and cons of using each one. 
 
 All the implementations accomplish exactly the same objective and are based on the same design pattern ([Observer](http://en.wikipedia.org/wiki/Observer_pattern)), they all have many things in common but accomplish tasks on a slightly different way, this page is intended to help you choose which one fits better your workflow and the kind of problems you are trying to solve.
 
@@ -28,7 +28,7 @@ All the implementations accomplish exactly the same objective and are based on t
 ### Cons ###
    
  - Favors inheritance over composition.
- - Uses strings to identify event types, prone to typo errors and autocomplete doens't work properly.
+ - Uses strings to identify event types, prone to typo errors and auto-complete doesn't work properly.
  - Event handlers usually accept only a single parameter (Event Object).
    - If you want to pass extra data you have to create a custom event object that implements proper interface or extends a base Event object, a process that is usually bureaucratic and awkward.
 
@@ -83,7 +83,7 @@ All the implementations accomplish exactly the same objective and are based on t
    - No need to create constants to store string values.
  - Granular control over each listener and event type.
    - Each signal is already a specific target/container.
- - Easy do identify wich *signals* the object dispatch.
+ - Easy do identify which *signals* the object dispatch.
  - Favor composition over inheritance.
  
 ### Cons ###
@@ -91,6 +91,7 @@ All the implementations accomplish exactly the same objective and are based on t
  - Can't dispatch arbitrary events. *(which is also a pro in most cases)*
  - Each event-type is an object member. *(which is also a pro in most cases)*
    - Can help to *clutter the namespace* if you have multiple event types.
+ - Doesn't pass the event type and event target to callbacks making it harder to use generic handlers (that works for multiple event types and targets).
  - Is different from what most people are used to.
 
 
