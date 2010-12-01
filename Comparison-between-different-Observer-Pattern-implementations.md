@@ -1,6 +1,6 @@
-The comparison below is just about the basic features of subscribing to an event type, dispatching and removing an event listener. It isn't based on available features but on differences between basic implementations of each concept and pros and cons of using each one. Some things listed as cons can be avoid by "smart implementations" and "hacks" but are usually present on most implementations.
+The comparison below is just about the basic features of subscribing to an event type, dispatching and removing an event listener. It isn't based on available features but on differences between basic implementations of each concept and pros and cons of using each one. Some things listed as cons can be avoided by "smart implementations" and "hacks" but are usually present on most cases.
 
-All the implementations accomplish same task and are based on the same design pattern ([Observer](http://en.wikipedia.org/wiki/Observer_pattern)), they also have many things in common but does things on a slightly different way, this page is intended to help you choose which one fits better your workflow and the kind of problems you are trying to solve.
+All the implementations accomplish the same task and are based on the same design pattern ([Observer](http://en.wikipedia.org/wiki/Observer_pattern)), they also have many things in common but does things on a slightly different way, this page is intended to help you choose which one fits better your work flow and the kind of problems you are trying to solve.
 
 
 ## Event Emitter/Target/Dispatcher ##
@@ -97,6 +97,6 @@ All the implementations accomplish same task and are based on the same design pa
 
 ## Conclusion ##
 
-As most things in life each solution has it's pros and cons, and it's your task to decide which approach fits better what you are trying to accomplish. I hope this information helps you on your decision.
+As most things in life each solution has it's pros and cons it's your task to decide which approach fits better what you are trying to accomplish. I hope this information helps you on your decision, no solution is perfect for all cases.
 
 [[Back to Home|Home|]]
