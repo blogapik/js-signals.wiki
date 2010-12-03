@@ -161,13 +161,13 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   binding.execute(); //will alert "foo bar"
 ```
 
-### Retrieve a signal handler from binding ###
+### Retrieve anonymous listener ###
 
 ```js
   var binding = myObject.started.add(function(){
     alert('foo bar');
   });
-  var handler = binding.listener; //reference to the anonymous function
+  var handler = binding.getListener(); //reference to the anonymous function
 ```
 
 ### Remove / Detach anonymous listener ###
@@ -205,7 +205,7 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
     alert(this.foo);
   });
   myObject.started.dispatch(); //will alert "bar"
-  binding.listenerScope = obj;
+  binding.context = obj;
   myObject.started.dispatch(); //will alert "it's over 9000!"
 ```
 
