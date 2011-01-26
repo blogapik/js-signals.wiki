@@ -79,12 +79,13 @@ All the implementations accomplish the same task and are based on the same desig
 
  - Doesn't rely on strings.
    - Code-completion works properly.
-   - Less error prone.
+   - Trying to dispatch or listen to an event type that doesn't exist throws errors (helps you find errors early).
    - No need to create constants to store string values.
  - Granular control over each listener and event type.
    - Each signal is already a specific target/container.
  - Easy do identify which *signals* the object dispatch.
  - Favor composition over inheritance.
+   - Doesn't mess with the prototype chain.
  
 ### Cons ###
 
