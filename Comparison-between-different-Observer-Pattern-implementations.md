@@ -23,6 +23,7 @@ All the implementations accomplish the same task and are based on the same desig
  - Can dispatch arbitrary event types without modifying the target object.
  - Use same methods for every kind of target/object/event.
  - Easy to understand what the code does.
+ - Event target is usually the object itself which makes event bubbling _more logical_.
  - Popular.
 
 ### Cons ###
