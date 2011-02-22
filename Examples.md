@@ -131,6 +131,19 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
 
 ## Advanced ##
 
+### Set listener priority/order (v0.5.3+) ###
+
+```js
+  var handler1 = function(){
+    alert('foo');
+  };
+  var handler2 = function(){
+    alert('bar');
+  };
+  myObject.started.add(handler1); //default priority is 0
+  myObject.started.add(handler2, null, 2); //setting priority to 2 will make `handler2` execute before `handler1`
+  myObject.started.dispatch(); //will alert "bar" than "foo"
+```
 
 ### Enable/Disable a single SignalBinding ###
 
