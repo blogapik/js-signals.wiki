@@ -78,9 +78,9 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
     alert(i);
   });
   myObject.started.dispatch(); //will alert 1
-  myObject.started.disable();
+  myObject.started.active = false;
   myObject.started.dispatch(); //nothing happens
-  myObject.started.enable();
+  myObject.started.active = true;
   myObject.started.dispatch(); //will alert 2
 ```
 
@@ -157,10 +157,9 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   var binding1 = myObject.started.add(handler1); //methods `add()` and `addOnce()` returns a SignalBinding object
   myObject.started.add(handler2);
   myObject.started.dispatch(); //will alert "foo bar" than "lorem ipsum"
-  binding1.disable(); //disable a single binding
+  binding1.active = false; //disable a single binding
   myObject.started.dispatch(); //will alert "lorem ipsum"
-  alert(binding1.isEnabled()); //will alert "false"
-  binding1.enable();
+  binding1.active = true;
   myObject.started.dispatch(); //will alert "foo bar" than "lorem ipsum"
 ```
 
