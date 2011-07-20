@@ -190,6 +190,7 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   });
   myObject.started.dispatch(); //will alert "foo bar"
   binding.detach();
+  alert(binding.isBound());
   myObject.started.dispatch(); //nothing happens
 ```
 
@@ -221,6 +222,15 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   myObject.started.dispatch(); //will alert "it's over 9000!"
 ```
 
+### Add default parameters to Signal dispatch (v0.6.3+) ###
+
+```js
+  var binding = myObject.started.add(function(a, b, c){
+    alert(a +' '+ b +' '+ c);
+  });
+  binding.params = ['lorem', 'ipsum']; //set default parameters of the binding
+  myObject.started.dispatch('dolor'); //will alert "lorem ipsum dolor"
+```
 
 ## More ##
 
