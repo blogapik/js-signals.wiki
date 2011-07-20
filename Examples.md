@@ -190,7 +190,7 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   });
   myObject.started.dispatch(); //will alert "foo bar"
   binding.detach();
-  alert(binding.isBound());
+  alert(binding.isBound()); //will alert `false`
   myObject.started.dispatch(); //nothing happens
 ```
 
