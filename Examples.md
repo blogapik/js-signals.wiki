@@ -232,6 +232,36 @@ Few examples on how to use Signals for custom event dispatching, [check the docu
   myObject.started.dispatch('dolor'); //will alert "lorem ipsum dolor"
 ```
 
+### Check if Signal has specific listener (v0.7.0+) ###
+
+```js
+function onStart(a){
+  console.log(a);
+}
+myObject.started.add(onStart);
+myObject.started.has(onStart); // true
+```
+
+### Memorize previously dispatched values / forget values (v0.7.0+) ###
+
+```js
+myObject.started.memorize = true; // default is false
+myObject.started.dispatch('foo');
+
+// add()/addOnce() will automatically fires listener if signal was dispatched before
+// will log "foo" since it keep record of previously dispatched values
+myObject.started.addOnce(console.log, console);
+
+myObject.started.forget(); // forget previously dispatched values (reset signal state)
+myObject.started.addOnce(console.log, console); // won't log till next dispatch (since it "forgot")
+myObject.started.dispatch('bar'); // log "bar"
+```
+
+### Listening for multiple signals at once ###
+
+Check the [CompoundSignal repository](https://github.com/millermedeiros/CompoundSignal).
+
+
 ## More ##
 
 For more examples check the unit tests located inside the [**dev/tests** folder](https://github.com/millermedeiros/js-signals/tree/master/dev/tests/).
