@@ -84,7 +84,7 @@ All the implementations accomplish the same task and are based on the same desig
    - No need to create constants to store string values.
  - Granular control over each listener and event type.
    - Each signal is already a specific target/container.
- - Easy do identify which *signals* the object dispatch.
+ - Easy to identify which *signals* the object dispatch.
  - Favor composition over inheritance.
    - Doesn't mess with the prototype chain.
  
