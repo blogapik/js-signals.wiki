@@ -262,6 +262,11 @@ myObject.started.dispatch('bar'); // log "bar"
 Check the [CompoundSignal repository](https://github.com/millermedeiros/CompoundSignal).
 
 
+### Dispatching arbitrary events ##
+
+In some cases it might be useful to listen/dispatch to arbitrary event types, see [SignalEmitter](http://blog.millermedeiros.com/signal-emitter/) for more info.
+
+
 ## More ##
 
 For more examples check the unit tests located inside the [**dev/tests** folder](https://github.com/millermedeiros/js-signals/tree/master/dev/tests/).
