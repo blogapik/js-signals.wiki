@@ -1,4 +1,34 @@
-Few examples on how to use Signals for custom event dispatching, [check the documentation](http://millermedeiros.github.com/js-signals/docs/) for a a full reference of available methods and properties.
+Few examples on how to use Signals for custom event dispatching. [Check the documentation](http://millermedeiros.github.com/js-signals/docs/) for a a full reference of available methods and properties.
+
+
+## Notes about node.js, AMD and browser ##
+
+On node.js and AMD the `signals` namespace is optional since v0.8.0:
+
+### node.js
+
+```js
+var Signal = require('signals');
+var mySignal = new Signal();
+```
+
+### AMD
+
+```js
+define(['signals'], function(Signal){
+  var mySignal = new Signal();
+});
+```
+
+### Browser globals
+
+On the browser you should access the `Signal` constructor through the `signals` namespace. A common practice is to create an alias for brevity:
+
+```js
+var Signal = signals.Signal;
+var mySignal = new Signal();
+```
+
 
 
 ## Setup code (required for all examples) ##
