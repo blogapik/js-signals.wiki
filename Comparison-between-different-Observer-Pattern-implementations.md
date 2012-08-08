@@ -1,6 +1,6 @@
 The comparison below is just about the basic features of subscribing to an event type, dispatching and removing an event listener. It isn't based on available features but on differences between basic implementations of each concept and pros and cons of using each one. Some things listed as cons can be avoided by "smart implementations" and "hacks" but are usually present on most cases.
 
-All the implementations accomplish the same task and are based on the same design pattern ([Observer](http://en.wikipedia.org/wiki/Observer_pattern)), they also have many things in common but does things on a slightly different way, this page is intended to help you choose which one fits better your work flow and the kind of problems you are trying to solve.
+All the implementations accomplish the same task and are based on the same design pattern ([Observer](http://en.wikipedia.org/wiki/Observer_pattern)), they also have many things in common but do things in a slightly different way. This page is intended to help you choose which one fits better your work flow and the kind of problems you are trying to solve.
 
 
 ## Event Emitter/Target/Dispatcher ##
