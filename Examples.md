@@ -75,7 +75,7 @@ var mySignal = new Signal();
   myObject.stopped.removeAll(); //remove all listeners of the `stopped` signal
 ```
 
-### Multiple Dispatchs ###
+### Multiple Dispatchers ###
 
 ```js
   var i = 0;
@@ -87,7 +87,7 @@ var mySignal = new Signal();
   myObject.started.dispatch(); //will alert 2
 ```
 
-### Multiple Dispatchs + addOnce() ###
+### Multiple Dispatchers + addOnce() ###
 
 ```js
   var i = 0;
