@@ -75,7 +75,7 @@ var mySignal = new Signal();
   myObject.stopped.removeAll(); //remove all listeners of the `stopped` signal
 ```
 
-### Multiple Dispatchers ###
+### Multiple Dispatches ###
 
 ```js
   var i = 0;
@@ -87,7 +87,7 @@ var mySignal = new Signal();
   myObject.started.dispatch(); //will alert 2
 ```
 
-### Multiple Dispatchers + addOnce() ###
+### Multiple Dispatches + addOnce() ###
 
 ```js
   var i = 0;
@@ -278,8 +278,13 @@ myObject.started.has(onStart); // true
 myObject.started.memorize = true; // default is false
 myObject.started.dispatch('foo');
 
-// add()/addOnce() will automatically fires listener if signal was dispatched before
-// will log "foo" since it keep record of previously dispatched values
+// add()/addOnce() will automatically fire listener if signal was dispatched before
+// will log "foo" since it keeps record of previously dispatched values
+myObject.started.addOnce(console.log, console);
+
+// dispatching a new value will overwrite the "memory"
+myObject.started.dispatch('lorem');
+// will log "lorem"
 myObject.started.addOnce(console.log, console);
 
 myObject.started.forget(); // forget previously dispatched values (reset signal state)
