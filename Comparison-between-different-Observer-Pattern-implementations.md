@@ -65,7 +65,7 @@ All the implementations accomplish the same task and are based on the same desig
 
 ## Signals ##
 
- - Each event type has it's own *controller*.
+ - Each event type has its own *controller*.
  - Doesn't rely on strings for event types.
 
 ### Code sample ###
@@ -99,6 +99,6 @@ All the implementations accomplish the same task and are based on the same desig
 
 ## Conclusion ##
 
-As most things in life each solution has it's pros and cons it's your task to decide which approach fits better what you are trying to accomplish. I hope this information helps you on your decision, no solution is perfect for all cases.
+As most things in life each solution has its pros and cons. It's your task to decide which approach fits better what you are trying to accomplish. I hope this information helps you on your decision. No solution is perfect for all cases.
 
 [[Back to Home|Home|]]
