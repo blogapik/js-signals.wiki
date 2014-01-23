@@ -13,7 +13,7 @@ All the implementations accomplish the same task and are based on the same desig
 
 ```javascript
   myObject.addEventListener('myCustomEventTypeString', handler);
-  myObject.dispatch(new Event('myCustomEventTypeString'));
+  myObject.dispatchEvent(new Event('myCustomEventTypeString'));
   myObject.removeEventListener('myCustomEventTypeString', handler);
 ```
 
